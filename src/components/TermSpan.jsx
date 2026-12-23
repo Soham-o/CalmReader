@@ -19,7 +19,7 @@ export default function TermSpan({ id, label, definition, expandedTerm, setExpan
       >
         {label}
       </span>
-      <span style={{ display: "inline-grid", gridTemplateRows: isOpen ? "1fr" : "0fr", width: "100%", transition: "grid-template-rows 420ms cubic-bezier(0.4,0,0.2,1)" }}>
+      <span aria-hidden={!isOpen} style={{ display: "inline-grid", gridTemplateRows: isOpen ? "1fr" : "0fr", width: isOpen ? "100%" : 0, transition: "grid-template-rows 420ms cubic-bezier(0.4,0,0.2,1)" }}>
         <span style={{ overflow: "hidden" }}>
           <span style={{ display: "block", margin: "10px 0 6px", padding: "12px 16px", background: PALETTE.paperSoft, borderLeft: `3px solid ${PALETTE.clay}`, borderRadius: 6, fontFamily: FONT_SANS, fontStyle: "italic", fontSize: "0.82em", color: PALETTE.ink, opacity: 0.88, lineHeight: 1.55 }}>
             {definition}
